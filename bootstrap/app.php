@@ -16,7 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'auth' => \App\Http\Middleware\Authenticate::class,
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
             'deny.roles' => \App\Http\Middleware\DenyRolesMiddleware::class,
-      
+            'check.approved' => \App\Http\Middleware\CheckApprovedStatus::class,
+            'check.alumni.approved' => \App\Http\Middleware\CheckAlumniApproved::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

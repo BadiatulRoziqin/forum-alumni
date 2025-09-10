@@ -15,6 +15,12 @@ class ForumAlumniController extends Controller
 {
     public function index(Request $request)
     {
+        // Check if user is alumni and approved
+        $user = Auth::user();
+        if ($user->role === 'alumni' && $user->status !== 'approved') {
+            return redirect()->route('dashboard')->with('error', 'Anda harus menunggu persetujuan admin untuk mengakses forum alumni.');
+        }
+        
         $posts = ForumPost::with(['user', 'comments.user', 'likes'])
             ->orderBy('created_at', 'desc')
             ->paginate(5); // Show 5 posts per page for better performance
@@ -30,13 +36,13 @@ class ForumAlumniController extends Controller
             ]);
         }
 
-        if (Auth::user()->role == 'admin') {
-            return view('Dashboard.Forum-Alumni', compact('posts'));
-        } elseif (Auth::user()->role == 'pengajar') {
-            return view('Dashboard.Forum-Alumni', compact('posts'));
-        } else {
-            return view('Dashboard.Forum-Alumni', compact('posts'));
+        // Only allow approved alumni, admin, and pengajar to access forum
+        $user = Auth::user();
+        if ($user->role === 'alumni' && $user->status !== 'approved') {
+            return redirect()->route('dashboard')->with('error', 'Anda perlu verifikasi admin untuk mengakses forum.');
         }
+
+        return view('Dashboard.Forum-Alumni', compact('posts'));
     }
 
     public function store(Request $request)

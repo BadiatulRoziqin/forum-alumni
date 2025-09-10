@@ -205,6 +205,116 @@
             @endif
         @break
 
+        @case('alumni')
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
+                <x-fragments.card-dashboard title="Total Alumni" bgColor="purple-100" icon="users" color="purple"
+                    count="{{ $cardData['total_alumni'] }}" description="Alumni yang sudah disetujui" />
+
+                <x-fragments.card-dashboard title="Postingan Saya" bgColor="blue-100" icon="edit" color="blue"
+                    count="{{ $cardData['total_posts'] }}" description="Total postingan di forum" />
+
+                <x-fragments.card-dashboard title="Komentar Saya" bgColor="green-100" icon="comment" color="green"
+                    count="{{ $cardData['total_comments'] }}" description="Total komentar di forum" />
+
+                <x-fragments.card-dashboard title="Like yang Diberikan" bgColor="red-100" icon="heart" color="red"
+                    count="{{ $cardData['total_likes'] }}" description="Total like yang diberikan" />
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 mt-10">
+                <div class="col-span-12">
+                    <div class="bg-white p-4 rounded-lg shadow-md" style="height: 520px;">
+                        <h3 class="text-lg font-semibold mb-4">Aktivitas Postingan Per Bulan</h3>
+                        <canvas id="alumniChart" style="max-height: 450px;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const ctx = document.getElementById('alumniChart').getContext('2d');
+                    const chartData = @json($chartData);
+                    
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: chartData,
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        stepSize: 1
+                                    }
+                                }
+                            }
+                        }
+                    });
+                });
+            </script>
+        @break
+
+        @case('admin')
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
+                <x-fragments.card-dashboard title="Total Alumni" bgColor="purple-100" icon="users" color="purple"
+                    count="{{ $cardData['total_alumni'] }}" description="Alumni yang sudah disetujui" />
+
+                <x-fragments.card-dashboard title="Total Postingan" bgColor="blue-100" icon="edit" color="blue"
+                    count="{{ $cardData['total_posts'] }}" description="Total postingan di forum" />
+
+                <x-fragments.card-dashboard title="Total Komentar" bgColor="green-100" icon="comment" color="green"
+                    count="{{ $cardData['total_comments'] }}" description="Total komentar di forum" />
+
+                <x-fragments.card-dashboard title="Total Like" bgColor="red-100" icon="heart" color="red"
+                    count="{{ $cardData['total_likes'] }}" description="Total like yang diberikan" />
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 mt-10">
+                <div class="col-span-12">
+                    <div class="bg-white p-4 rounded-lg shadow-md" style="height: 520px;">
+                        <h3 class="text-lg font-semibold mb-4">Aktivitas Forum Per Bulan</h3>
+                        <canvas id="adminChart" style="max-height: 450px;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const ctx = document.getElementById('adminChart').getContext('2d');
+                    const chartData = @json($chartData);
+                    
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: chartData,
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        stepSize: 1
+                                    }
+                                }
+                            }
+                        }
+                    });
+                });
+            </script>
+        @break
+
         @default
             <div @class([
                 'grid',

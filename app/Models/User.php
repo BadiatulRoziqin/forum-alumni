@@ -18,6 +18,7 @@ class User extends Authenticatable
         'name',
         'email',
         'role',
+        'status',
         'password',
     ];
 
@@ -53,6 +54,11 @@ class User extends Authenticatable
         return $this->hasOne(PengajarDetail::class, 'pengajar_id');
     }
 
+    public function alumniProfile(): HasOne
+    {
+        return $this->hasOne(AlumniProfile::class);
+    }
+
     public function jawabanSiswa(): HasMany
     {
         return $this->hasMany(JawabanSiswa::class, 'siswa_id');
@@ -76,6 +82,26 @@ class User extends Authenticatable
     public function scopeSiswa($query)
     {
         return $query->where('role', 'siswa');
+    }
+
+    public function scopeAlumni($query)
+    {
+        return $query->where('role', 'alumni');
+    }
+
+    public function scopePending($query)
+    {
+        return $query->where('status', 'pending');
+    }
+
+    public function scopeApproved($query)
+    {
+        return $query->where('status', 'approved');
+    }
+
+    public function scopeRejected($query)
+    {
+        return $query->where('status', 'rejected');
     }
 
     public function getAvatarHtml()

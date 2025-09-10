@@ -1,176 +1,177 @@
-# Syneps Academy — LMS untuk PKL
+# 📌 Forum Alumni
 
-**Deskripsi Singkat**  
-Syneps Academy platform Learning Management System (LMS). Fitur dirancang untuk manajemen peserta, ujian, pembayaran, monitoring, serta komunitas alumni. Beberapa fitur masih dalam pengembangan.
-
----
-
-## Fitur Utama
-
--   **Manajemen Batch** peserta (kelompok berdasarkan periode)
--   **Manajemen Peserta** (pendaftaran, status: pending/active/alumni)
--   **Multi-kelas & Pengajar** — tiap kelas bisa punya pengajar/mentor berbeda
--   **Deteksi kecurangan saat ujian** (proctoring)
--   **Manajemen Pembayaran** — _(dalam pengembangan)_
--   **Leaderboard** peserta berdasarkan skor ujian
--   **Forum Alumni** _(dalam pengembangan)_
--   **Backup data per-batch** _(dalam pengembangan)_
--   **Cron job tagihan per bulan** _(dalam pengembangan)_
--   **Download nilai PDF** — batch aktif atau semua batch
--   **Tambah/Hapus Ujian** dengan form dinamis + export Excel
--   **Pendaftaran peserta dengan auto-email akun** _(dalam pengembangan)_
--   **Chart Analytics** nilai (Chart.js)
--   Reset data untuk **pengajar/mentor** dan **peserta**
--   Multi-role: `admin`, `pengajar` (mentor), `peserta`
-
-> Fitur yang sedang dikembangkan ditandai _(dalam pengembangan)_.
+Forum Alumni adalah aplikasi berbasis web yang dibangun dengan Laravel, berfungsi sebagai wadah komunikasi antar alumni.  
+Alumni dapat membuat postingan, membalas komentar, dan saling berinteraksi dalam forum.  
+Admin bertugas memverifikasi akun alumni baru serta memoderasi konten yang ada.
 
 ---
 
-## Tech Stack
-
--   **Laravel** (PHP)
--   **Blade** + **Tailwind CSS**
--   **Flowbite** (UI Components)
--   **SweetAlert2** (Notifikasi)
--   **Chart.js** (Chart & Analytics)
--   **PDF & Excel Export** (Laravel packages)
--   **Laravel Scheduler / cron** (Task Automation)
+## 🚀 Tech Stack
+- **Backend**: Laravel 12 (PHP 8.2+)  
+- **Frontend**: Blade (Laravel Blade Template Engine + TailwindCSS)  
+- **Database**: MySQL  
+- **Integrasi**: Mailtrap.io (untuk verifikasi akun via email)  
 
 ---
 
-## Instalasi (Local Development)
+## 👥 Roles
+### 🔹 Admin
+- Kelola alumni (verifikasi akun baru: setujui/tolak)  
+- Moderasi postingan & komentar  
+- Hapus konten yang tidak sesuai  
+- Pantau aktivitas forum  
 
-### 1. Clone Repository
+### 🔹 Alumni
+- Registrasi/Login (menunggu verifikasi admin)  
+- Membuat postingan/topik baru  
+- Membalas komentar  
+- Edit profil pribadi  
 
-```bash
-git clone <repo-url>
-cd <repo-folder>
-```
+---
 
-### 2. Install Dependencies
+## 📄 Halaman & Fitur
+- **Authentication**:  
+  Alumni register → status `pending` → menunggu verifikasi admin.  
+  Login hanya bisa dilakukan jika status sudah `approved`.  
+  Reset password via email.  
 
-```bash
-composer install
-npm install
-```
+- **Landing Page**:  
+  List postingan terbaru, kategori forum, tombol login/register.  
 
-### 3. Setup Environment
+- **Dashboard Alumni**:  
+  - Profil alumni (biodata, angkatan, foto)  
+  - Daftar postingan sendiri  
+  - Komentar  
+  - Buat topik baru, balas komentar  
 
-```bash
-cp .env.example .env
-```
+- **Dashboard Admin**:  
+  - Verifikasi alumni baru (setujui/tolak)  
+  - Moderasi postingan & komentar  
+  - Hapus konten yang melanggar  
 
-Edit file `.env` sesuai konfigurasi database & app kamu.
+---
 
-**Contoh `.env` minimal:**
+## 🔄 Alur Utama
+1. Alumni register → akun berstatus `pending` → alumni mendapat pemberitahuan.  
+2. Admin membuka dashboard → menu **Verifikasi Alumni** → pilih `Setujui` atau `Tolak`.  
+3. Sistem mengirim email (via Mailtrap.io) ke alumni berisi hasil verifikasi.  
+4. Jika akun disetujui → alumni bisa login dan akses forum.  
+5. Jika akun ditolak → alumni tidak bisa login.  
+
+---
+
+## 🗂 Struktur Database
+
+### Tabel: users
+- id (bigint, PK, auto increment)  
+- avatar (varchar 255)  
+- name (varchar 255)  
+- email (varchar 255)  
+- email_verified_at (timestamp, nullable)  
+- role (enum: admin, alumni, default: alumni)  
+- password (varchar 255)  
+- remember_token (varchar 100, nullable)  
+- created_at (timestamp)  
+- updated_at (timestamp)  
+
+### Tabel: alumni_profiles
+- id (bigint, PK, auto increment)  
+- user_id (bigint, FK → users.id)  
+- nama (varchar 255)  
+- email (varchar 255)  
+- no_hp (varchar 20)  
+- angkatan (varchar 50)  
+- status (enum: sudah bekerja, belum bekerja)  
+- pekerjaan (varchar 255, nullable)  
+- foto (varchar 255, nullable)  
+- created_at (timestamp)  
+- updated_at (timestamp)  
+
+### Tabel: posts
+- id (bigint, PK, auto increment)  
+- user_id (bigint, FK → users.id)  
+- content (text)  
+- media_path (varchar 255, nullable)  
+- media_type (enum: image, video, nullable)  
+- likes_count (int, default 0)  
+- comments_count (int, default 0)  
+- created_at (timestamp)  
+- updated_at (timestamp)  
+
+### Tabel: post_comments
+- id (bigint, PK, auto increment)  
+- user_id (bigint, FK → users.id)  
+- post_id (bigint, FK → posts.id)  
+- parent_id (bigint, nullable, self reference)  
+- content (text)  
+- created_at (timestamp)  
+- updated_at (timestamp)  
+
+### Tabel: post_likes
+- id (bigint, PK, auto increment)  
+- user_id (bigint, FK → users.id)  
+- post_id (bigint, FK → posts.id, nullable)  
+- comment_id (bigint, FK → post_comments.id, nullable)  
+- created_at (timestamp)  
+- updated_at (timestamp)  
+
+---
+
+## ⚙️ Instalasi & Setup
+
+1. Clone repository:
+   ```bash
+   git clone https://github.com/username/forum-alumni.git
+   cd forum-alumni
+   ```
+
+2. Install dependencies:
+   ```bash
+   composer install
+   npm install && npm run dev
+   ```
+
+3. Salin file `.env` dan sesuaikan konfigurasi database:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. Migrasi database:
+   ```bash
+   php artisan migrate
+   ```
+
+5. Jalankan server:
+   ```bash
+   php artisan serve
+   ```
+
+6. Akses aplikasi di `http://127.0.0.1:8000`
+
+---
+
+## ✉️ Email Verifikasi
+Aplikasi menggunakan **Mailtrap.io** untuk mengirim email verifikasi alumni.  
+Pastikan konfigurasi Mailtrap sudah diatur di file `.env`.
 
 ```env
-APP_NAME="Syneps Academy"
-APP_ENV=local
-APP_KEY=
-APP_DEBUG=true
-APP_URL=http://localhost
-
-LOG_CHANNEL=stack
-LOG_DEPRECATIONS_CHANNEL=null
-LOG_LEVEL=debug
-
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=syneps_academy
-DB_USERNAME=root
-DB_PASSWORD=
-
 MAIL_MAILER=smtp
-MAIL_HOST=smtp.mailtrap.io
+MAIL_HOST=sandbox.smtp.mailtrap.io
 MAIL_PORT=2525
-MAIL_USERNAME=null
-MAIL_PASSWORD=null
-MAIL_ENCRYPTION=null
-MAIL_FROM_ADDRESS="no-reply@synepsacademy.com"
-MAIL_FROM_NAME="${APP_NAME}"
-```
-
-### 4. Generate App Key
-
-```bash
-php artisan key:generate
-```
-
-### 5. Migrasi Database
-
-```bash
-php artisan migrate
-```
-
-### 6. Jalankan Seeder (opsional, untuk data awal)
-
-```bash
-php artisan db:seed
-```
-
-Seeder utama menggunakan **`DatabaseSeeder`**.  
-Jika ingin jalankan seeder tertentu:
-
-```bash
-php artisan db:seed --class=NamaSeeder
-```
-
-### 7. Jalankan Server
-
-```bash
-php artisan serve
-```
-
-### 8. Jalankan Frontend (Vite)
-
-```bash
-npm run dev
+MAIL_USERNAME=your_mailtrap_username
+MAIL_PASSWORD=your_mailtrap_password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS="noreply@forumalumni.com"
+MAIL_FROM_NAME="Forum Alumni"
 ```
 
 ---
 
-## Perintah Penting
+## 📌 Status Project
+✅ Authentication dengan verifikasi admin  
+✅ Forum posting & komentar  
+✅ Like system  
+✅ Profil alumni  
 
-| Perintah                   | Keterangan                     |
-| -------------------------- | ------------------------------ |
-| `composer install`         | Install dependency PHP         |
-| `npm install`              | Install dependency Node        |
-| `php artisan migrate`      | Migrasi database               |
-| `php artisan db:seed`      | Jalankan seeder DatabaseSeeder |
-| `php artisan serve`        | Jalankan server Laravel        |
-| `npm run dev`              | Compile dan watch asset        |
-| `php artisan schedule:run` | Tes scheduler                  |
-| `php artisan queue:work`   | Jalankan queue worker          |
-
----
-
-## Alur Pendaftaran & Akun
-
-1. Peserta daftar lewat form pendaftaran.
-2. Admin verifikasi data peserta.
-3. Jika diterima, sistem akan **otomatis kirim email** untuk membuat akun _(dalam pengembangan)_.
-4. Status peserta: `pending` → `active` → `alumni`.
-
----
-
-## Struktur Role
-
--   **Admin** → akses penuh (batch, peserta, pengajar, ujian, laporan, backup)
--   **Pengajar/Mentor** → manajemen soal, penilaian, kelas terkait
--   **Peserta** → akses materi, ujian, leaderboard
-
----
-
-## Export & Backup
-
--   **PDF** — nilai per batch (aktif/semua batch)
--   **Excel** — data ujian
--   **Backup Per-batch** — _(dalam pengembangan)_
-<<<<<<< HEAD
-=======
-
----
->>>>>>> recovery
+🚧 Fitur tambahan bisa dikembangkan lebih lanjut sesuai kebutuhan.

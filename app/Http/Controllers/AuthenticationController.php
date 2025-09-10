@@ -26,12 +26,32 @@ class AuthenticationController extends Controller
         : ['name' => $login, 'password' => $password];
 
         if (Auth::attempt($credentials, $remember)) {
+            $user = Auth::user();
+            
+            // Check if user is alumni and not approved
+            if ($user->role === 'alumni' && $user->status !== 'approved') {
+                Auth::logout();
+                
+                $message = match($user->status) {
+                    'pending' => 'Akun Anda sedang menunggu verifikasi admin. Silakan tunggu email konfirmasi.',
+                    'rejected' => 'Akun Anda telah ditolak. Silakan hubungi admin untuk informasi lebih lanjut.',
+                    default => 'Status akun Anda tidak valid. Silakan hubungi admin.'
+                };
+                
+                AlertHelper::error($message, 'Login Gagal');
+                return back()->withErrors([
+                    'nameOrEmail' => $message,
+                ])->onlyInput('nameOrEmail');
+            }
+            
             AlertHelper::success('Selamat datang ' . Auth::user()->name . '!', 'Login Berhasil');
             return redirect()->intended('dashboard');
-         }
+        }
 
         AlertHelper::error('Nama/Email atau password salah!', 'Login Gagal');
-        return back()->withInput($request->except('password'));
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('email');
     }
 
     public function apiLogin(Request $request) {

@@ -4,7 +4,7 @@
     <div class="flex-1 min-w-0">
         <div class="text-sm">
             <span class="font-semibold">{{ $reply->user->nama_lengkap ?? $reply->user->name }}</span>
-            <span class="ml-1">{{ $reply->content }}</span>
+            <span class="ml-1" id="reply-content-{{ $reply->id }}">{{ $reply->content }}</span>
         </div>
         <div class="flex items-center space-x-4 mt-1 text-xs text-gray-500">
             <span>{{ $reply->created_at->diffForHumans() }}</span>

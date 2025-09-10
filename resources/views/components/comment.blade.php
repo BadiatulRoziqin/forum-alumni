@@ -7,7 +7,7 @@
                 <div class="flex-1">
                     <div class="text-sm">
                         <span class="font-semibold">{{ $comment->user->nama_lengkap ?? $comment->user->name }}</span>
-                        <span class="ml-1">{{ $comment->content }}</span>
+                        <span class="ml-1" id="comment-content-{{ $comment->id }}">{{ $comment->content }}</span>
                     </div>
                     <div class="flex items-center space-x-4 mt-1 text-xs text-gray-500">
                         <span>{{ $comment->created_at->diffForHumans() }}</span>

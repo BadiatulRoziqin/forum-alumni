@@ -27,87 +27,27 @@
         <ul class="space-y-2 font-medium mt-10">
             <x-fragments.sidebar-item route="dashboard" icon="gauge"
                 colors="emerald">Dashboard</x-fragments.sidebar-item>
+            
             @if (Auth::user()->role === 'admin')
-                <x-fragments.sidebar-item route="users.index" icon="user"
-                    colors="emerald">Users</x-fragments.sidebar-item>
-            @endif
-            @if (Auth::user()->role === 'admin')
-                <x-sidebar-dropdown id="peserta" title="Manajemen Peserta" icon="users-cog" routes="peserta,approval"
+                <x-sidebar-dropdown id="alumni" title="Manajemen Alumni" icon="fa-solid fa-graduation-cap" routes="alumni-verification"
                     color="emerald">
-                    <x-fragments.sidebar-item route="approval.index" icon="user-check" colors="emerald">
-                        Approval Peserta
+                    <x-fragments.sidebar-item route="alumni-verification.index" icon="fa-solid fa-user-graduate" colors="emerald">
+                        Verifikasi Alumni
                     </x-fragments.sidebar-item>
 
-                    <x-fragments.sidebar-item route="peserta.index" icon="users" colors="emerald">
-                        Peserta
-                    </x-fragments.sidebar-item>
-
-                </x-sidebar-dropdown>
-                <x-sidebar-dropdown id="pembayaran" title="Pembayaran" icon="fa-solid fa-money-bill-transfer"
-                    routes="pembayaran,pemabayaran/history" color="emerald">
-
-                    <x-fragments.sidebar-item route="pembayaran.index" icon="fa-solid fa-money-bill-trend-up"
-                        colors="emerald">
-                        Masuk
-                    </x-fragments.sidebar-item>
-
-                    <x-fragments.sidebar-item route="pembayaran.history" icon="fa-solid fa-clock-rotate-left"
-                        colors="emerald">
-                        History
-                    </x-fragments.sidebar-item>
-                </x-sidebar-dropdown>
-            @elseif(Auth::user()->role === 'pengajar')
-                <x-fragments.sidebar-item route="peserta.index" icon="users" colors="emerald">
-                    Peserta
-                </x-fragments.sidebar-item>
-            @endif
-            @if (Auth::user()->role === 'admin')
-                <x-fragments.sidebar-item route="kelas.index" icon="code-branch"
-                    colors="emerald">Kelas</x-fragments.sidebar-item>
-            @endif
-            @if (Auth::user()->role === 'admin' || Auth::user()->role === 'pengajar')
-                <x-sidebar-dropdown id="ujian" title="Setting Ujian" icon="cog"
-                    routes="manajemen-ujian,tambah-ujian" color="emerald">
-
-                    <x-fragments.sidebar-item route="manajemen-ujian.index" icon="book" colors="emerald">
-                        Manajemen Ujian
-                    </x-fragments.sidebar-item>
-
-                    <x-fragments.sidebar-item route="tambah-ujian.index" icon="plus" colors="emerald">
-                        Tambah Ujian
+                    <x-fragments.sidebar-item route="alumni-verification.all" icon="fa-solid fa-users" colors="emerald">
+                        Daftar Alumni
                     </x-fragments.sidebar-item>
                 </x-sidebar-dropdown>
             @endif
-            <x-fragments.sidebar-item route="materi.index" icon="book-open-reader" colors="emerald">
-                @switch(Auth::user()->role)
-                    @case('siswa')
-                        Materi
-                    @break
-
-                    @default
-                        Modul Materi
-                @endswitch
-            </x-fragments.sidebar-item>
-            @if (Auth::user()->role === 'siswa')
-                <x-fragments.sidebar-item route="ujian.index" icon="book" colors="emerald">
-                    Ujian</x-fragments.sidebar-item>
-            @endif
-            @if (Auth::user()->role !== 'siswa')
-                <x-fragments.sidebar-item route="leaderboard" icon="chart-simple" colors="emerald">
-                    Leaderboard</x-fragments.sidebar-item>
-            @endif
-            <x-fragments.sidebar-item route="nilai.index" icon="fa-solid fa-square-poll-horizontal"
-                colors="emerald">Nilai
-            </x-fragments.sidebar-item>
+            
             @if (
                 (Auth::user()->role === 'siswa' && Auth::user()->siswaDetail && Auth::user()->siswaDetail->status === 'alumni') ||
-
-                    Auth::user()->role === 'admin' ||
-                    Auth::user()->role === 'pengajar')
+                    Auth::user()->role === 'alumni' ||
+                    Auth::user()->role === 'admin')
                 <x-fragments.sidebar-item route="forum-alumni.index" icon="fa-solid fa-comments" colors="emerald">
                     Forum Alumni
                 </x-fragments.sidebar-item>
-
             @endif
 
         </ul>

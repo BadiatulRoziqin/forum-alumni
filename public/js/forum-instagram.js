@@ -435,7 +435,7 @@ async function addComment(event, postId) {
                             <div class="flex-1">
                                 <div class="text-sm">
                                     <span class="font-semibold">${currentUserName}</span>
-                                    <span class="ml-1">${data.comment.content}</span>
+                                    <span class="ml-1" id="comment-content-${data.comment.id}">${formatReplyContent(data.comment.content)}</span>
                                 </div>
                                 <div class="flex items-center space-x-4 mt-1 text-xs text-gray-500">
                                     <span>Baru saja</span>
@@ -531,7 +531,7 @@ async function addReply(event, postId, parentId) {
                 <div class="flex-1 min-w-0">
                     <div class="text-sm">
                         <span class="font-semibold">${currentUserName}</span>
-                        <span class="ml-1">${data.comment.content}</span>
+                        <span class="ml-1" id="reply-content-${data.comment.id}">${formatReplyContent(data.comment.content)}</span>
                     </div>
                     <div class="flex items-center space-x-4 mt-1 text-xs text-gray-500">
                         <span>Baru saja</span>
@@ -1583,7 +1583,14 @@ function formatReplyContent(content) {
     if (!content) return '';
     
     // Replace @mentions with styled spans (Instagram style)
-    return content.replace(/@(\w+)/g, '<span class="text-blue-600 font-medium">@$1</span>');
+    // Match @ followed by exactly 1-2 words for username, then stop
+    return content.replace(/@([A-Za-z0-9]+(?:\s[A-Za-z0-9]+)?)\s/g, function(match, username, offset, string) {
+        // Keep the space after username in original color
+        return '<span class="text-blue-600 font-medium">@' + username.trim() + '</span> ';
+    }).replace(/@([A-Za-z0-9]+(?:\s[A-Za-z0-9]+)?)$/g, function(match, username) {
+        // Handle @ at end of string
+        return '<span class="text-blue-600 font-medium">@' + username.trim() + '</span>';
+    });
 }
 
 // Update current user avatar in reply inputs
@@ -2230,6 +2237,30 @@ document.addEventListener('keydown', function(e) {
         closeImageModal();
     }
 });
+
+// Format all existing comments and replies on page load
+document.addEventListener('DOMContentLoaded', function() {
+    formatExistingMentions();
+});
+
+// Function to format existing @mentions in comments and replies
+function formatExistingMentions() {
+    // Format comments
+    document.querySelectorAll('[id^="comment-content-"]').forEach(element => {
+        const content = element.textContent;
+        if (content && content.includes('@')) {
+            element.innerHTML = formatReplyContent(content);
+        }
+    });
+    
+    // Format replies
+    document.querySelectorAll('[id^="reply-content-"]').forEach(element => {
+        const content = element.textContent;
+        if (content && content.includes('@')) {
+            element.innerHTML = formatReplyContent(content);
+        }
+    });
+}
 
 // Close modal on background click
 document.addEventListener('click', function(e) {
