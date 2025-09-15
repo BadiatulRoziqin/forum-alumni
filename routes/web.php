@@ -7,6 +7,7 @@ use App\Http\Controllers\ForumAlumniController;
 use App\Http\Controllers\AlumniRegisterController;
 use App\Http\Controllers\AlumniVerificationController;
 use App\Http\Controllers\AuthenticationController;
+use App\Http\Controllers\SettingsController;
 
 // Simple landing page redirect to login
 Route::get('/', function () {
@@ -64,6 +65,14 @@ Route::middleware(['auth', 'check.approved'])->group(function () {
             Route::get('/{id}/edit', 'edit')->name('edit');
             Route::put('/{id}', 'update')->name('update');
             Route::delete('/{id}', 'destroy')->name('destroy');
+        });
+
+        // Settings Routes
+        Route::controller(SettingsController::class)->prefix('settings')->name('settings.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/profile', 'updateProfile')->name('profile');
+            Route::post('/alumni-profile', 'updateAlumniProfile')->name('alumni-profile');
+            Route::post('/password', 'updatePassword')->name('password');
         });
     });
 

@@ -57,9 +57,10 @@
                                     role="menuitem">Dashboard</a>
                             </li>
                             <li>
-                                <a href="{{ route('dashboard') }}"
+                                <a href="{{ route('settings.index') }}"
                                     class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 "
-                                    role="menuitem">Settings</a>
+                                    role="menuitem">Settings
+                                </a>
                             </li>
                             <li>
                                 <a href="{{ route('logout') }}"
