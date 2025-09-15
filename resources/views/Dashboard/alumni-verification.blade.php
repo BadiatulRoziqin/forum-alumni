@@ -120,23 +120,6 @@
                     </div>
                 </div>
 
-                @if($alumni['status'] === 'pending')
-                    <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                        <h3 class="text-lg font-semibold mb-4 text-yellow-800">Aksi Verifikasi</h3>
-                        <div class="flex space-x-3">
-                            <button onclick="quickApprove({{ $alumni['id'] }})" 
-                                    class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
-                                <i class="fas fa-check mr-2"></i>
-                                Setujui Alumni
-                            </button>
-                            <button onclick="quickReject({{ $alumni['id'] }})" 
-                                    class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors">
-                                <i class="fas fa-times mr-2"></i>
-                                Tolak Alumni
-                            </button>
-                        </div>
-                    </div>
-                @endif
             </div>
         </x-drawer-layout>
     @endforeach

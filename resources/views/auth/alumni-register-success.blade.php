@@ -104,13 +104,9 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex flex-col space-y-3 sm:flex-row sm:space-y-0 sm:space-x-3">
-                    <a href="{{ route('index') }}" 
-                        class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-center py-2 px-4 rounded-md text-sm font-medium transition duration-200">
-                        Kembali ke Beranda
-                    </a>
+                <div class="flex justify-center">
                     <a href="{{ route('login.index') }}" 
-                        class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 text-center py-2 px-4 rounded-md text-sm font-medium transition duration-200">
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white text-center py-2 px-6 rounded-md text-sm font-medium transition duration-200">
                         Halaman Login
                     </a>
                 </div>

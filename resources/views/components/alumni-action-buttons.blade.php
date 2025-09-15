@@ -129,6 +129,66 @@ function quickReject(alumniId) {
     }
 }
 
+// Modal functions
+function openModal(modalId) {
+    console.log('Opening modal:', modalId);
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        
+        // Add event listeners for closing modal
+        setupModalCloseEvents(modalId);
+        
+        // Ensure form submission works
+        const form = modal.querySelector('form');
+        if (form) {
+            console.log('Form found in modal:', form.action);
+            // Remove any existing event listeners to prevent conflicts
+            form.onsubmit = null;
+        }
+    } else {
+        console.error('Modal not found:', modalId);
+    }
+}
+
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+}
+
+function setupModalCloseEvents(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    
+    // Close button with data-modal-hide attribute
+    const closeButton = modal.querySelector(`[data-modal-hide="${modalId}"]`);
+    if (closeButton) {
+        closeButton.onclick = function() {
+            closeModal(modalId);
+        };
+    }
+    
+    // Click outside to close
+    modal.onclick = function(e) {
+        if (e.target === modal) {
+            closeModal(modalId);
+        }
+    };
+    
+    // ESC key to close
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal(modalId);
+        }
+    });
+}
+
 function deleteAlumni(alumniId) {
     if (typeof Swal !== 'undefined') {
         Swal.fire({

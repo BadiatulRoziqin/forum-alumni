@@ -14,7 +14,17 @@
             <p class="text-gray-600 mb-8 text-center">
                 Registrasi Alumni Baru
             </p>
-            <form class="space-y-6" action="{{ route('alumni.register.store') }}" method="POST" enctype="multipart/form-data">
+            @if($errors->any())
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+                    <ul class="list-disc list-inside">
+                        @foreach($errors->all() as $error)
+                            <li class="text-sm">{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form class="space-y-6" action="{{ route('alumni.register.store') }}" method="POST" enctype="multipart/form-data" onsubmit="console.log('Form submitted');">
                 @csrf
                 
                 <x-fragments.text-field id="name" name="name" type="text"

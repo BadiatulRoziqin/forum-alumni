@@ -107,7 +107,7 @@ class AlumniVerificationController extends Controller
                 'angkatan' => 'required|string|max:50',
                 'status_pekerjaan' => 'required|in:belum bekerja,sudah bekerja',
                 'pekerjaan' => 'nullable|string|max:255',
-                'status' => 'required|in:pending,approved,rejected'
+                'status' => 'required|in:approved,rejected'
             ]);
 
             $user = User::findOrFail($id);
@@ -136,7 +136,7 @@ class AlumniVerificationController extends Controller
                 ]
             );
 
-            return redirect()->route('alumni-verification.all')->with('success', 'Data alumni berhasil diperbarui');
+            return redirect()->back()->with('success', 'Data alumni berhasil diperbarui');
         } catch (\Exception $e) {
             return redirect()->back()->withErrors(['error' => 'Gagal memperbarui data alumni: ' . $e->getMessage()]);
         }
